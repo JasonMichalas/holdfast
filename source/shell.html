@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en"><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HOLDFAST · The Tide Keeper</title>
+<style>body{margin:0;overflow:hidden;background:#082338;color:#f5deb2}canvas{display:block;width:100vw;height:100dvh;touch-action:none}*{box-sizing:border-box;user-select:none}[hidden]{display:none!important}
+:root{--ink:#071e2b;--cream:#fff0d3;--saffron:#ffcf77;font-family:Georgia,'Times New Roman',serif;color-scheme:dark}
+body{touch-action:manipulation}
+#help{touch-action:pan-y;overscroll-behavior:contain}
+#interface #help div{position:sticky;bottom:-1px;padding:8px 0;background:#051f2efa;z-index:2}
+button{color:inherit;font:inherit;cursor:pointer;background:none;border:0}
+button:focus-visible{outline:2px solid white;outline-offset:3px}
+#flight{cursor:grab}#flight:active{cursor:grabbing}
+#interface{position:fixed;inset:0;pointer-events:none;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(13px,3vw,38px);background:linear-gradient(180deg,rgba(0,12,23,.32),transparent 20%,transparent 71%,rgba(0,12,23,.43));color:var(--cream)}
+#interface nav{display:flex;align-items:center;gap:8px;align-self:flex-end;pointer-events:auto}
+#interface nav button,#float{background:rgba(4,23,34,.81);min-height:40px;padding:0 16px;border:1px solid #fff3cc63;border-radius:4px;box-shadow:0 2px 6px #0001}
+#interface nav button:hover,#float:hover{background:#163646;border-color:var(--saffron)}
+nav,#detail,#float,.reader,#hint,.small,#stage{font:700 clamp(10px,1vw,13px)/1.4 Arial,sans-serif;letter-spacing:.115em;text-transform:uppercase}
+#float{position:absolute;top:clamp(13px,3vw,38px);left:clamp(13px,3vw,38px);pointer-events:auto;color:#ffdd96;display:flex;align-items:center;gap:9px}
+header{margin-bottom:1vh;color:#fff4db;text-shadow:0 2px 14px #0008;width:max-content;max-width:100%;pointer-events:auto}
+h1{font-size:clamp(39px,6.6vw,114px);font-weight:500;line-height:1;letter-spacing:.01em;margin:.07em 0 .11em}
+#detail{color:#ffdc94;letter-spacing:.31em}
+#intro{max-width:max-content;padding:20px 24px;border-left:3px solid #e8bb6c;background:linear-gradient(105deg,#051d2ff5 0,#091d2fdd 75%,#091d2fa0);box-shadow:0 5px 35px #071e2b33}
+#intro p{font-size:clamp(15px,1.43vw,24px);margin:0 0 16px}
+#start{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+#startGame,#again{background:#ffda8b;color:#162432;font-weight:bold;border-radius:3px;padding:13px 22px;letter-spacing:.04em}
+#startGame:hover,#again:hover{background:#ffe5af}
+#demo{text-decoration:underline;text-underline-offset:5px}
+#help{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:min(510px,94vw);padding:clamp(17px,3vw,35px);background:#051f2efa;border:1px solid #dcb376;pointer-events:auto;max-height:92dvh;overflow:auto;box-shadow:0 22px 50px #01081154}
+#help h2,#finish h2{margin:0;font:normal 40px/1.05 Georgia}
+#help p{line-height:1.55;margin:.78em 0}#help strong{color:var(--saffron)}
+#help div{display:flex;gap:20px;align-items:center}#resume{background:#ffda8b;color:#052636;font-weight:700;padding:10px 24px;border-radius:3px}
+#hint{align-self:center;max-width:90vw;text-align:center;padding:11px 22px;background:#08222def;border-block:1px solid #eed39dbd;border-radius:3px}
+#finish{margin:auto 0 1vh;text-align:left;width:max-content;padding:23px;background:#071e2be8;pointer-events:auto;border:1px solid #d6ad64}
+#finish h2{margin:.16em 0 .12em}#finish p{margin:8px 0 16px}#finish .small{color:var(--saffron)}
+#stage{align-self:flex-start;position:absolute;top:clamp(16px,3.8vw,46px);text-shadow:0 2px 9px #0e1016,0 1px 5px #081621;white-space:pre}
+#target{border:2px solid #fff3c6;box-shadow:0 0 7px #c46c1c,0 0 0 1px #250f0055;position:absolute;width:18px;height:18px;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(#ffe197 15%,transparent 23%);transition:opacity .1s}
+#rescue{position:absolute;inset:0;display:grid;place-content:center;text-align:center;gap:9px;background:radial-gradient(ellipse at center,#001723a1,#0119280a 59%);text-shadow:0 2px 6px #00212d}
+#rescue b{font:normal clamp(27px,4vw,73px)/1 Georgia}#rescue .small{color:var(--saffron)}
+#spinner{position:fixed;inset:0;background:#081e2b;display:grid;place-content:center;text-align:center;letter-spacing:.21em;color:#e3c18c}#spinner b{font:normal clamp(29px,4vw,65px) Georgia;letter-spacing:.13em;color:var(--cream);margin:0 0 16px}
+@media(max-height:500px){#interface{padding:12px}#intro{padding:12px 17px}#intro p{margin-bottom:9px}#help{font-size:13px}#help h2{font-size:27px}#startGame{padding:9px 16px}#float{top:12px;left:12px}#stage{top:20px}}
+@media(max-width:600px){#interface nav{gap:4px}#interface nav button,#float{min-height:36px;padding:0 9px;font-size:12px}#intro{padding:17px 18px}#start{gap:13px}#stage{letter-spacing:.025em;font-size:9px}#startGame{padding:10px 14px}}
+@media(max-width:670px){#stage{top:64px}#interface nav{gap:4px}#interface nav button,#float{font-size:10px;padding-inline:8px;letter-spacing:.03em}}
+#spinner{background:radial-gradient(ellipse at 50% 65%,#0f3f49,#051827 73%)}
+#spinner .tidewell{margin:23px auto 0;width:74%;height:2px;background:#ffe7b91a}
+#tidebar{width:100%;height:100%;display:block;transform-origin:left;transform:scaleX(0);transition:transform .35s ease;background:#e7bb70;box-shadow:0 0 14px #db9247}
+@media(max-height:500px){#interface #help{padding:14px 21px 12px}#interface #help p{line-height:1.41;margin:.68em 0}}
+</style>
+<body><canvas id="flight" aria-label="Holdfast, a first-person climbing game"></canvas>
+<section id="interface" hidden>
+<button id="float" type="button">How to play</button>
+<span id="stage" hidden></span>
+<nav><button id="transfer" type="button" title="Continue from here in practice mode (T)" hidden>Take over</button><button id="viewMode" type="button" hidden>Follow</button><button id="audioSwitch" type="button">Sound on</button><button id="toggle" type="button">Pause</button></nav>
+<header id="intro"><span id="detail">The tide keeper</span><h1>HOLDFAST</h1><p>Climb the sleeping giant before the sea turns.</p>
+<div id="start"><button id="startGame" type="button">Take hold</button><button id="demo" type="button">Watch the climb</button></div></header>
+<div id="hint" hidden></div><i id="target" hidden></i>
+<div id="finish" hidden><span class="small">Light restored</span><h2 id="time"></h2><p id="result"></p><button id="again" type="button">Climb again</button></div>
+<div id="rescue" hidden><b id="why"></b><span class="small">Recovery line engaged</span></div>
+<aside id="help" hidden><h2>Read the tide</h2>
+<p><strong>Reach</strong> with left or right click, J or K, or tap either half of the screen. Each press moves one hand and brings the other across. You can tap again as the second hand settles.</p>
+<p><strong>A and D</strong> shift your weight. W sets a higher toe. Near the broken tile, aim left or hold A to take the inside route. A dark crack means keep moving. On a hanging rope, hold Shift and reach for a faster swing. On touch, hold then release.</p>
+<p><strong>Spring</strong> to the palm when it rises. Hold S to load your legs, then press Space or swipe up to jump. On the palm, hold S or touch the screen to shield your eyes for an earlier start. Hold W or touch to run once the sea turns. Jump a second time from the fingertip.</p>
+<p>Rest on wide ledges. Hold E on the cheek ledge to look down. C switches cameras. X lets go. R restarts, P pauses, F toggles music and M mutes all sound. Each rescue adds time. During a demonstration, press T or choose Take over to practice the rest of the climb.</p>
+<div><button id="resume" type="button">Return</button><button id="restart" type="button">Restart climb</button></div></aside>
+</section>
+<div id="spinner" class="small"><b>HOLDFAST</b><span id="loadText" aria-live="polite">Setting the tide</span><div class="tidewell"><i id="tidebar"></i></div></div>
+<script>addEventListener('error',()=>{document.getElementById('loadText').textContent='Loading failed. Try a WebGL 2 browser.'})</script>
+<script>document.getElementById('flight').addEventListener('webglcontextlost',function(){document.getElementById('spinner').hidden=false;document.getElementById('loadText').textContent='Graphics interrupted. Reload to restart.'})</script>
+<script>/*APP*/</script></body></html>
